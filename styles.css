@@ -211,163 +211,16 @@ input[type="range"] {
   color: var(--ink-soft);
 }
 .card-stage {
-  width: min(100%, 480px);
+  width: min(100%, 660px, calc(100vh - 230px));
+  min-width: 280px;
   aspect-ratio: 1 / 1;
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.55);
+  background: #111;
 }
-
-/* ═══ Card ═══ */
-.lyric-card {
-  position: relative;
+.card-stage canvas {
+  display: block;
   width: 100%;
   height: 100%;
-  overflow: hidden;
-  border-radius: 2px;
-  background: #111;
-  background-size: cover;
-  background-position: center;
-}
-.lyric-card-scrim {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  /* opacity controlled by JS via --overlay */
-  background: rgba(0, 0, 0, var(--overlay, 0.2));
-}
-.lyric-card-content {
-  position: relative;
-  z-index: 1;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  padding: 0;
-}
-
-.lyric-card-quote-box {
-  flex: 1;
-  min-height: 0;
-  display: flex;
-  align-items: flex-end;
-  justify-content: flex-start;
-  padding: 0 5.5% 5.5%;
-  overflow: hidden;
-}
-
-.lyric-card-lines {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.35em;
-  max-width: 100%;
-  /* font-size set by JS as % of card width so preview ≈ export */
-  font-size: 3.2%;
-}
-
-.lyric-card-line {
-  display: inline-block;
-  max-width: 100%;
-  padding: 0.22em 0.40em;
-  background: var(--pill-bg, #ffffff);
-  color: var(--pill-fg, #111111);
-  font-family: var(--font);
-  font-weight: 700;
-  line-height: 1.12;
-  letter-spacing: -0.015em;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
-}
-
-.lyric-card-footer {
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  height: 11.5%;
-  min-height: 48px;
-  padding: 0 4.5%;
-  background: var(--footer-bg, #000000);
-  color: var(--footer-fg, #ffffff);
-  border-top: 1px solid var(--footer-line, rgba(255,255,255,0.12));
-}
-
-.lyric-card-footer .credit {
-  font-size: clamp(10px, 1.7vw, 14px);
-  font-weight: 600;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  min-width: 0;
-}
-
-.lyric-card-footer .brand-logo {
-  flex-shrink: 0;
-  font-size: clamp(10px, 1.75vw, 14px);
-  font-weight: 800;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--logo-fg, #ffffff);
-  text-shadow:
-    1px 1px 0 #000,
-    2px 2px 0 #000;
-}
-
-#cardLogo {
-  text-shadow: 3px 3px 4px rgba(0, 0, 0, 0.5);
-}
-
-/* ── Theme tokens ── */
-.theme-classic {
-  --pill-bg: #ffffff;
-  --pill-fg: #111111;
-  --footer-bg: #000000;
-  --footer-fg: #ffffff;
-  --footer-line: rgba(255,255,255,0.12);
-  --logo-fg: #ffffff;
-}
-.theme-midnight {
-  --pill-bg: #e8eaf6;
-  --pill-fg: #0d1025;
-  --footer-bg: #0a0a14;
-  --footer-fg: #c5c8e0;
-  --footer-line: rgba(120,130,200,0.25);
-  --logo-fg: #a8b0ff;
-}
-.theme-paper {
-  --pill-bg: #1a1a1a;
-  --pill-fg: #f5f0e8;
-  --footer-bg: #111111;
-  --footer-fg: #f0ebe3;
-  --footer-line: rgba(255,255,255,0.15);
-  --logo-fg: #f0ebe3;
-}
-.theme-neon {
-  --pill-bg: #00ff9d;
-  --pill-fg: #04140e;
-  --footer-bg: #050805;
-  --footer-fg: #b8ffd9;
-  --footer-line: rgba(0,255,157,0.3);
-  --logo-fg: #00ff9d;
-}
-.theme-gold {
-  --pill-bg: #f5e6b8;
-  --pill-fg: #1a1508;
-  --footer-bg: #120e06;
-  --footer-fg: #e8d48b;
-  --footer-line: rgba(201,162,39,0.35);
-  --logo-fg: #c9a227;
-}
-.theme-rose {
-  --pill-bg: #ffd6e0;
-  --pill-fg: #2a0e16;
-  --footer-bg: #14080c;
-  --footer-fg: #ffb3c4;
-  --footer-line: rgba(232,90,122,0.3);
-  --logo-fg: #e85a7a;
 }
 
 .export-status {
@@ -376,6 +229,7 @@ input[type="range"] {
   color: var(--ink-soft);
   text-align: center;
 }
+.export-status.warn { color: #ffb4a8; }
 
 @media (max-width: 520px) {
   .app-header { padding: 12px 14px; }
